@@ -8,7 +8,7 @@ Docker version 29.1.5, build 0e6fee6
 Docker Compose version v5.0.1
 
 
-<img src="images/1.png" alt="Скриншот с заданными размерами" width="1000" height="auto">
+![Скриншот шага 1](images/1.png)
 
 Шаг 2: Загрузка базового образа Nginx
 ---
@@ -18,8 +18,8 @@ docker pull nginx:1.21.1
 Идентификатор образа: a05b0cd4fc1
 
 Размер образа: 200MB (содержимое: 53.8MB)
-
-<img src="images/2.png" alt="Скриншот с заданными размерами" width="1000" height="auto">
+ 
+![Скриншот шага 2](images/2.png)
 
 Шаг 3: Подготовка кастомной страницы и Dockerfile
 ---
@@ -35,7 +35,7 @@ Hey, ZGU!
 </body>
 </html>
 Файл Dockerfile (предположительно с инструкциями для сборки образа)
-<img src="images/3.png" alt="Скриншот с заданными размерами" width="1000" height="auto">
+![Скриншот шага 3](images/3.png)
 
 Шаг 4: Сборка пользовательского образа
 ---
@@ -49,7 +49,7 @@ docker build -t nimi2004/custom-nginx:1.0.0 .
 
 Файл index.html скопирован в /usr/share/nginx/html/index.html
 
-<img src="images/4.png" alt="Скриншот с заданными размерами" width="1000" height="auto">
+![Скриншот шага 4](images/4.png)
 
 Шаг 5: Запуск контейнера
 ---
@@ -58,14 +58,14 @@ docker build -t nimi2004/custom-nginx:1.0.0 .
 docker run -d -p 8080:80 nimi2004/custom-nginx:1.0.0
 ID контейнера: 24d6f22e2ed5...
 Контейнер работает в фоновом режиме, порт 8080 хоста проброшен на порт 80 контейнера.
-<img src="images/5.png" alt="Скриншот с заданными размерами" width="1000" height="auto">
+![Скриншот шага 5](images/5.png)
 Шаг 6: Проверка работоспособности
 ---
 Выполнена проверка через curl:  
 curl http://localhost:8080
 Результат:
 Получена HTML-страница, созданная на шаге 3, что подтверждает корректную работу кастомного Nginx.
-<img src="images/6.png" alt="Скриншот с заданными размерами" width="1000" height="auto">
+![Скриншот шага 6](images/6.png)
 
 Шаг 7: Авторизация в Docker Hub
 Выполнена команда:
@@ -75,7 +75,7 @@ docker login
 Авторизация прошла успешно с использованием веб-интерфейса.
 Предупреждение: Учетные данные хранятся незашифрованными в /root/.docker/config.json.
 Рекомендуется настроить credential helper для безопасного хранения.
-<img src="images/7.png" alt="Скриншот с заданными размерами" width="1000" height="auto">
+![Скриншот шага 7](images/7.png)
 
 Шаг 8: Публикация образа в Docker Hub
 ---
@@ -90,7 +90,7 @@ docker push nimi2004/custom-nginx:1.0.0
 Размер образа в репозитории: 856 байт (дескриптор)
 
 Digest: sha256:338ebff185ab4cd0e647122194c7e6c3b82963778020afb9955df3f5d7672f93
-<img src="images/8.png" alt="Скриншот с заданными размерами" width="1000" height="auto">
+![Скриншот шага 8](images/8.png)
 
 Шаг 9: Попытка запуска контейнера из чужого образа
 ---
@@ -104,7 +104,7 @@ docker run -d --name "Nimi-Djabbarov-custom-nginx-t2" -p 127.0.0.1:8080:80 warta
 
 Контейнер не запущен из-за конфликта портов
 
-<img src="images/9.png" alt="Скриншот с заданными размерами" width="1000" height="auto">
+![Скриншот шага 9](images/9.png)
 
 Шаг 10: Переименование контейнера
 ---
@@ -113,7 +113,7 @@ docker rename "Nimi-Djabbarov-custom-nginx-t2" custom-nginx-t2
 
 Цель: Изменить имя неработающего контейнера для последующего запуска
 
-<img src="images/10.png" alt="Скриншот с заданными размерами" width="1000" height="auto">
+![Скриншот шага 10](images/10.png)
 
 Шаг 11: Попытка запуска контейнера с собственным образом
 ---
@@ -132,7 +132,7 @@ docker run -d --name "Nimi-Djabbarov-custom-nginx-t2" -p 127.0.0.1:8080:80 nimi2
 Созданный контейнер в статусе "Created"
 
 Работающий контейнер focused_boyd занимает порт 8080
-<img src="images/11.png" alt="Скриншот с заданными размерами" width="1000" height="auto">
+![Скриншот шага 11](images/11.png)
 Шаг 12: Корректный запуск контейнера
 ---
 Выполнена команда:
@@ -145,7 +145,7 @@ docker run -d --name "DjabbarovNimi-custom-nginx-t2" -p 127.0.0.1:8080:80 nimi20
 
 Порт 8080 привязан только к localhost (127.0.0.1)
 
-<img src="images/12.png" alt="Скриншот с заданными размерами" width="1000" height="auto">
+![Скриншот шага 12](images/12.png)
 
 Шаг 13: Финальное переименование и диагностика
 ---
@@ -163,7 +163,7 @@ docker ps
 ss -tlpn | grep 127.0.0.1:8080
 docker logs custom-nginx-t2 -n1
 docker exec -it custom-nginx-t2 base64 /usr/share/nginx/html/index.html
-<img src="images/13.png" alt="Скриншот с заданными размерами" width="1000" height="auto">
+![Скриншот шага 13](images/13.png)
 Шаг 14: Полная диагностика рабочего контейнера
 ---
 Результаты проверки:
@@ -202,8 +202,7 @@ Worker-процесс успешно запущен
 curl http://127.0.0.1:8080
 
 Вывод: корректная HTML-страница с сообщением "Hey, ZGU! I will be IT Engineer!"
-<img src="images/14.png" alt="Скриншот с заданными размерами" width="1000" height="auto">
-
+![Скриншот шага 14](images/14.png)
 Шаг 15: Остановка NGINX в Docker-контейнере
 ---
 Контейнер получил сигнал SIGINT (сигнал 2) — это команда на завершение работы (штатное отключение).
@@ -215,7 +214,7 @@ curl http://127.0.0.1:8080
 Также фиксировались сигналы SIGIO (сигнал 29) — они связаны с операциями ввода/вывода.
 
 В финале основной процесс также завершился ([notice] 1#1: exit).
-<img src="images/15.png" alt="Скриншот с заданными размерами" width="1000" height="auto">
+![Скриншот шага 15](images/15.png)
 
 Шаг 16: Запуск остановленного контейнера
 ---
@@ -232,7 +231,7 @@ docker start custom-nginx-t2
 Порт: 127.0.0.1:8080→80/tcp
 
 ID контейнера: d86d05181567
-<img src="images/16.png" alt="Скриншот с заданными размерами" width="1000" height="auto">
+![Скриншот шага 16](images/16.png)
 
 Шаг 17: Вход в контейнер для настройки
 ---
@@ -249,7 +248,7 @@ docker exec -it custom-nginx-t2 bash
 
 Текущая директория: корневая (/)
 
-<img src="images/17.png" alt="Скриншот с заданными размерами" width="1000" height="auto">
+![Скриншот шага 17](images/17.png)
 
 Шаг 18: Просмотр конфигурации Nginx
 ---
@@ -269,7 +268,7 @@ Server name: localhost
 
 Настроены страницы ошибок (404, 50x)
 
-<img src="images/18.png" alt="Скриншот с заданными размерами" width="1000" height="auto">
+![Скриншот шага 18](images/18.png)
 
 Шаг 19: Изменение конфигурации Nginx и проверка
 ---
@@ -292,7 +291,7 @@ curl http://127.0.0.1:81
 
 Вывод: После изменения конфигурации Nginx слушает только порт 81, порт 80 отключен.
 
-<img src="images/19.png" alt="Скриншот с заданными размерами" width="1000" height="auto">
+![Скриншот шага 19](images/19.png)
 
 Шаг 20: Создание контейнера с volume
 ---
@@ -316,7 +315,7 @@ Volume смонтирован: текущая директория хоста �
 docker run -d --name debian-vol -v $(pwd):/data debian:latest sleep infinity
 
 Результат: Ошибка – имя контейнера "debian-vol" уже используется
-<img src="images/20.png" alt="Скриншот с заданными размерами" width="1000" height="auto">
+![Скриншот шага 20](images/20.png)
 
 Шаг 21: Проверка работы volume в контейнере
 ---
@@ -342,7 +341,7 @@ cat /data/from_centos.txt
 cat /data/from_host.txt
 
 Содержимое: "Файл с хоста"
-<img src="images/21.png" alt="Скриншот с заданными размерами" width="1000" height="auto">
+![Скриншот шага 21](images/21.png)
 
 Шаг 22: Создание и запуск Docker Compose конфигурации
 ---
@@ -372,7 +371,7 @@ docker compose up -d
 
 Контейнер task-portainer-1 успешно создан
 
-<img src="images/22.png" alt="Скриншот с заданными размерами" width="1000" height="auto">
+![Скриншот шага 22](images/22.png)
 
 Шаг 23: Проверка всех контейнеров
 ---
@@ -382,7 +381,7 @@ docker compose up -d
 docker ps -a
 
 Текущие контейнеры:
-<img src="images/23.png" alt="Скриншот с заданными размерами" width="1000" height="auto">
+![Скриншот шага 23](images/23.png)
 
 Шаг 24: Добавление registry контейнера
 ---
@@ -394,7 +393,7 @@ docker ps -a
 
 Обновленный список контейнеров:
 
-<img src="images/24.png" alt="Скриншот с заданными размерами" width="1000" height="auto">
+![Скриншот шага 24](images/24.png)
 
 Ключевое изменение:
 
@@ -427,7 +426,7 @@ NGINX_VERSION=1.21.1
 NJS_VERSION=0.6.1
 
 PKG_RELEASE=1~buster
-<img src="images/25.png" alt="Скриншот с заданными размерами" width="1000" height="auto">
+![Скриншот шага 25](images/25.png)
 
 Шаг 26: Инспекция контейнера Nginx (продолжение)
 ---
@@ -470,4 +469,4 @@ WorkingDir: "" (рабочая директория по умолчанию)
 Created: 2026-01-17T05:43:44.554091141Z
 
 Driver: overlayfs (используется файловая система OverlayFS)
-<img src="images/26.png" alt="Скриншот с заданными размерами" width="1000" height="auto">
+![Скриншот шага 26](images/26.png)
